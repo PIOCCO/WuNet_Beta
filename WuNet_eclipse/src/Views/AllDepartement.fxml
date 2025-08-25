@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.DepartementController"
+            prefWidth="1700" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #1e1e2f, #282c34);">
+
+    <VBox alignment="CENTER" spacing="20" AnchorPane.topAnchor="30" AnchorPane.bottomAnchor="30" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50">
+        <Label text="Departments"
+               style="-fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold;"/>
+
+        <VBox spacing="15" alignment="CENTER">
+            <Button text="Reception" onAction="#goToResources" styleClass="department-button"/>
+            <Button text="Controle Technique" onAction="#goToTransit" styleClass="department-button"/>
+        </VBox>
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controllers.AuthentificationController"
+           prefWidth="400" prefHeight="300"
+           style="-fx-background-color: #f4f4f4;">
+
+    <VBox alignment="CENTER" spacing="12" maxWidth="300">
+        <Label text="Login"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+        <TextField fx:id="usernameField" promptText="Username"
+                   style="-fx-font-size: 14px;" />
+
+        <PasswordField fx:id="passwordField" promptText="Password"
+                       style="-fx-font-size: 14px;" />
+
+        <Button fx:id="loginButton" text="Login"
+                onAction="#handleLoginAction"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+        <Label fx:id="errorLabel" textFill="red" visible="false"
+               style="-fx-font-size: 12px;" />
+    </VBox>
+
+</StackPane>

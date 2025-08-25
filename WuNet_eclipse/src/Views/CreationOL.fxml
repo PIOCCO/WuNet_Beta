@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.CreationOLController"
+            prefWidth="1000" prefHeight="1700"
+            style="-fx-background-color: linear-gradient(to bottom, #f7f7f7, #e0e0e0);">
+
+     <VBox spacing="15" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        <Label text="ORDRE DE LIVRAISON" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+        <TableView fx:id="olTable" prefWidth="900" prefHeight="400">
+    		<columns>
+        		<TableColumn fx:id="numeroOLColumn" text="OL #" prefWidth="100"/>
+        		<TableColumn fx:id="clientColumn" text="Client" prefWidth="200"/>
+            	<TableColumn fx:id="dateCommandeColumn" text="Date Commande" prefWidth="200"/>
+       			 <TableColumn fx:id="etatColumn" text="État" prefWidth="100"/>
+    		</columns>
+		</TableView>
+
+
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="Créer OL" onAction="#CreateNewOl" prefWidth="150"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+            <Button text="Next" onAction="#handleNextToArticle" prefWidth="150"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+            <Button text="Retour Commande" onAction="#handleRetourToCommande" prefWidth="150"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+            <Button text="Dashboard" onAction="#BackToDashBoard" prefWidth="150"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

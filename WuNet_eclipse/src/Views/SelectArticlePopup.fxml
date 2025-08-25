@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="controllers.ArticleSelectPopupController" 
+            prefWidth="800" prefHeight="500">
+
+    <VBox spacing="10" prefWidth="780" layoutX="10" layoutY="10">
+
+        <!-- Search bar -->
+        <HBox spacing="10">
+            <Label text="Recherche :" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="searchField" promptText="Rechercher par ID, désignation ou unité..." prefWidth="300"/>
+        </HBox>
+
+        <!-- Table -->
+        <TableView fx:id="articleTable" prefWidth="780" prefHeight="250">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" prefWidth="100"/>
+                <TableColumn fx:id="designationSuccincteCol" text="Désignation Succincte" prefWidth="300"/>
+                <TableColumn fx:id="uniteDistributionCol" text="Unité de Distribution" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+        <!-- Buttons -->
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="btnSelect" text="Sélectionner" onAction="#onSelect"/>
+            <Button text="Saisir Article" onAction="#onOpenCreateArticlePopup"/>
+            <Button fx:id="btnCancel" text="Annuler" onAction="#onCancel"/>
+        </HBox>
+
+    </VBox>
+
+</AnchorPane>

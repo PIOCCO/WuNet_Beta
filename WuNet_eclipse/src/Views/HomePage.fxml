@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" spacing="20" style="-fx-background-color: #f0f0f0;" prefWidth="900" prefHeight="800">
+
+    <!-- BANNER SECTION -->
+    <StackPane style="-fx-background-color: linear-gradient(to bottom right, #2980b9, #6dd5fa);" prefHeight="200" alignment="CENTER">
+        <VBox alignment="CENTER" spacing="10">
+            <Label text="Bonjour a Wunet" style="-fx-text-fill: white; -fx-font-size: 40px; -fx-font-weight: bold;"/>
+            <Label text="Nouv Version a Access" style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+        </VBox>
+    </StackPane>
+
+    <!-- FEATURES SECTION -->
+    <VBox spacing="15" style="-fx-padding: 20 40 20 40;">
+        <Label text="Features" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+        <GridPane hgap="40" vgap="25">
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" alignment="TOP_CENTER" spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5,0,0,1);">
+                <ImageView fitWidth="80" fitHeight="80" pickOnBounds="true" preserveRatio="true" >
+                    <image>
+                        <Image url="https://img.icons8.com/color/96/000000/rocket.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Fast Performance" style="-fx-font-weight: bold; -fx-font-size: 18px;"/>
+                <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 14px;">
+                    <text>
+                        Experience lightning fast loading times and smooth operation for all your needs.
+                    </text>
+                </TextArea>
+            </VBox>
+
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" alignment="TOP_CENTER" spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5,0,0,1);">
+                <ImageView fitWidth="80" fitHeight="80" pickOnBounds="true" preserveRatio="true" >
+                    <image>
+                        <Image url="https://img.icons8.com/color/96/000000/security-checked.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Secure" style="-fx-font-weight: bold; -fx-font-size: 18px;"/>
+                <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 14px;">
+                    <text>
+                        Advanced security features keep your data safe and confidential at all times.
+                    </text>
+                </TextArea>
+            </VBox>
+
+            <VBox GridPane.columnIndex="2" GridPane.rowIndex="0" alignment="TOP_CENTER" spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5,0,0,1);">
+                <ImageView fitWidth="80" fitHeight="80" pickOnBounds="true" preserveRatio="true" >
+                    <image>
+                        <Image url="https://img.icons8.com/color/96/000000/settings.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Customizable" style="-fx-font-weight: bold; -fx-font-size: 18px;"/>
+                <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 14px;">
+                    <text>
+                        Flexible options to tailor the experience exactly how you want it.
+                    </text>
+                </TextArea>
+            </VBox>
+        </GridPane>
+    </VBox>
+
+    <!-- SERVICES SECTION -->
+    <VBox spacing="15" style="-fx-background-color: #ecf0f1; -fx-padding: 40 40 40 40;">
+        <Label text="Nos Services" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+        <HBox spacing="30" alignment="CENTER">
+            <VBox alignment="CENTER" spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8,0,0,3); -fx-pref-width: 250;">
+                <ImageView fitWidth="100" fitHeight="100" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="https://img.icons8.com/color/96/000000/cloud.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Cloud Hosting" style="-fx-font-weight: bold; -fx-font-size: 20px;"/>
+                <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 14px;">
+                    <text>
+                        Reliable cloud hosting with 99.9% uptime and world-class support.
+                    </text>
+                </TextArea>
+                <Button text="Learn More" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8,0,0,3); -fx-pref-width: 250;">
+                <ImageView fitWidth="100" fitHeight="100" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="https://img.icons8.com/color/96/000000/data-backup.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Data Backup" style="-fx-font-weight: bold; -fx-font-size: 20px;"/>
+                <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 14px;">
+                    <text>
+                        Secure data backup and recovery services to keep your info safe.
+                    </text>
+                </TextArea>
+                <Button text="Learn More" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8,0,0,3); -fx-pref-width: 250;">
+                <ImageView fitWidth="100" fitHeight="100" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="https://img.icons8.com/color/96/000000/analytics.png"/>
+                    </image>
+                </ImageView>
+                <Label text="Analytics" style="-fx-font-weight: bold; -fx-font-size: 20px;"/>
+                <TextArea wrapText="true" editable="false" style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 14px;">
+                    <text>
+                        Powerful analytics tools to understand your business insights.
+                    </text>
+                </TextArea>
+                <Button text="Learn More" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- TESTIMONIALS SECTION -->
+    <VBox spacing="15" style="-fx-padding: 20 40 20 40;">
+        <Label text="What Our Clients Say" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+        <HBox spacing="20" alignment="CENTER">
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5,0,0,1); -fx-pref-width: 280;">
+                <Label text="“Amazing service! Helped our business grow tremendously.”" wrapText="true" style="-fx-font-style: italic; -fx-font-size: 14px;"/>
+                <Label text="- Alice Johnson" style="-fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5,0,0,1); -fx-pref-width: 280;">
+                <Label text="“Reliable and fast. Highly recommended!”" wrapText="true" style="-fx-font-style: italic; -fx-font-size: 14px;"/>
+                <Label text="- Bob Smith" style="-fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5,0,0,1); -fx-pref-width: 280;">
+                <Label text="“Customer support is outstanding and very responsive.”" wrapText="true" style="-fx-font-style: italic; -fx-font-size: 14px;"/>
+                <Label text="- Carol White" style="-fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+
+</VBox>

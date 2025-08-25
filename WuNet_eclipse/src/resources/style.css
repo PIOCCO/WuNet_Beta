@@ -1,0 +1,87 @@
+.root-pane {
+    -fx-background-color: #f5f7fa; /* lighter neutral */
+    -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header-bar {
+    -fx-background-color: #3b82f6; /* a fresh, vibrant blue */
+    -fx-padding: 15 25 15 25;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.4), 8, 0, 0, 2);
+}
+
+.header-title {
+    -fx-font-size: 20px;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: 0.03em;
+}
+
+.sidebar {
+    -fx-background-color: #1f2937; /* dark slate */
+    -fx-padding: 20 15 20 15;
+    -fx-min-width: 220px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 3);
+}
+
+.sidebar-title {
+    -fx-text-fill: #e0e7ff; /* light lavender */
+    -fx-font-size: 17px;
+    -fx-font-weight: 600;
+    -fx-padding: 0 0 15 0;
+    -fx-letter-spacing: 0.02em;
+}
+
+.sidebar-button {
+    -fx-font-size: 15px;
+    -fx-text-fill: #d1d5db; /* soft gray */
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 10 12;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-transition: background-color 0.3s ease, text-fill 0.3s ease;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #374151; /* slightly lighter slate */
+    -fx-text-fill: white;
+}
+
+.main-content {
+    -fx-padding: 30;
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 4);
+}
+
+.status-bar {
+    -fx-background-color: #e5e7eb; /* subtle light gray */
+    -fx-padding: 10 15;
+    -fx-border-radius: 0 0 12 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7280; /* medium gray */
+    -fx-font-weight: 500;
+}
+
+.department-button {
+    -fx-pref-width: 300px;
+    -fx-pref-height: 60px;
+    -fx-background-color: linear-gradient(to right, #7f00ff, #e100ff);
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: 700;
+    -fx-background-radius: 35;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(127,0,255,0.3), 15, 0, 0, 5);
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+    -fx-transition: all 0.35s ease;
+}
+
+.department-button:hover {
+    -fx-background-color: linear-gradient(to right, #e100ff, #7f00ff);
+    -fx-translate-y: -4;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(225,0,255,0.6), 20, 0, 0, 8);
+}

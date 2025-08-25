@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.BLFController"
+      spacing="20" alignment="TOP_CENTER"
+      style="-fx-background-color: #f0f4f7; -fx-padding: 25;">
+
+    <Label text="Bon de Livraison Fournisseur (BLF)" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2a4d69;" />
+
+    <GridPane hgap="15" vgap="12" alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="130" />
+            <ColumnConstraints minWidth="250" />
+        </columnConstraints>
+
+        <!-- Row 0 -->
+        <Label text="N° BLF:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtNBLF" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="Entrez le numéro BLF" prefWidth="280">
+            <tooltip>
+                <Tooltip text="Numéro unique du bon de livraison fournisseur" />
+            </tooltip>
+        </TextField>
+
+        <!-- Row 1 -->
+        <Label text="Date BLF:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtDateBLF" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="jj/mm/aaaa" prefWidth="280">
+            <tooltip>
+                <Tooltip text="Date de création du BLF" />
+            </tooltip>
+        </TextField>
+
+        <!-- Row 2 -->
+        <Label text="Remise au CT:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtRemiseCT" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="Détails de la remise" prefWidth="280" >
+            <tooltip>
+                <Tooltip text="Informations sur la remise au contrôle technique" />
+            </tooltip>
+        </TextField>
+
+        <!-- Row 3 -->
+        <Label text="N° Réception:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtNOL" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="280" promptText="Sélectionner une réception">
+            <tooltip>
+                <Tooltip text="Sélectionnez la réception associée" />
+            </tooltip>
+        </TextField>
+
+        <!-- Row 4 -->
+        <Label text="Commande:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <ComboBox fx:id="comboCommande" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="280" promptText="Sélectionner une commande">
+            <tooltip>
+                <Tooltip text="Sélectionnez la commande liée" />
+            </tooltip>
+        </ComboBox>
+
+        <!-- Row 5 -->
+        <Label text="N° OL:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <ComboBox fx:id="comboReception"  GridPane.columnIndex="1" GridPane.rowIndex="5" promptText="Entrez le numéro OL" prefWidth="280">
+            <tooltip>
+                <Tooltip text="Numéro de l’ordre de livraison" />
+            </tooltip>
+        </ComboBox>
+    </GridPane>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Créer BLF" onAction="#createBLF" style="-fx-background-color: #2a4d69; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25;" />
+        <Button text="Modifier BLF" onAction="#modifyBLF" style="-fx-background-color: #f0ad4e; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25;" />
+        <Button text="Supprimer BLF" onAction="#deleteBLF" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25;" />
+        <Button text="Selection Articles" onAction="#selectArticle" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25;" />
+    </HBox>
+
+    <TableView fx:id="table" prefHeight="300" style="-fx-border-color: #ccc; -fx-border-width: 1;">
+        <columns>
+            <TableColumn fx:id="colNumero" text="Nre" prefWidth="110"/>
+            <TableColumn fx:id="colDate" text="qTE Recu" prefWidth="110"/>
+            <TableColumn fx:id="colRemise" text="Casier" prefWidth="130"/>
+            <TableColumn fx:id="colReception" text="." prefWidth="120"/>
+            <TableColumn fx:id="colCommande" text="." prefWidth="120"/>
+            <TableColumn fx:id="colOL" text=";" prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Button text="Quitter" onAction="#handleQuit" alignment="CENTER" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 40;"/>
+</VBox>

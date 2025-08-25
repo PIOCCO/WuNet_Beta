@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="controllers.CommandeController" prefWidth="900" prefHeight="600">
+
+    <VBox spacing="15" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+
+        <!-- Title -->
+        <Label text="Liste des Commandes" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+        <!-- Search bar -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Rechercher:"/>
+            <TextField fx:id="searchField" promptText="Entrer ID ou Fournisseur..." prefWidth="300"/>
+            <Button text="Rechercher" onAction="#onSearch"/>
+            <Button text="Réinitialiser" onAction="#onReset"/>
+        </HBox>
+
+        <!-- Table -->
+        <TableView fx:id="tableView" prefHeight="280">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="fournisseurColumn" text="Fournisseur" prefWidth="120"/>
+                <TableColumn fx:id="montantColumn" text="Montant" prefWidth="100"/>
+                <TableColumn fx:id="statutColumn" text="Statut" prefWidth="100"/>
+                <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
+                <TableColumn fx:id="DesignationColumn" text="Designation" prefWidth="120"/>
+                <TableColumn fx:id="UniteachatColumn" text="Unité Achat" prefWidth="120"/>
+                <TableColumn fx:id="DirectionColumn" text="Direction" prefWidth="120"/>
+                <TableColumn fx:id="DelaiParColumn" text="Délai Par" prefWidth="100"/>
+                <TableColumn fx:id="ObservationColumn" text="Observation" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+        <!-- Buttons for commands -->
+        <HBox spacing="20" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="0" bottom="0" left="0"/>
+            </padding>
+            <Button text="Nouveau" onAction="#onNew" prefWidth="100"/>
+            <Button text="Modifier" onAction="#onEdit" prefWidth="100"/>
+            <Button text="Supprimer" onAction="#onDelete" prefWidth="100"/>
+            <Button text="Actualiser" onAction="#onRefresh" prefWidth="100"/>
+        </HBox>
+
+ 
+    </VBox>
+
+</AnchorPane>
