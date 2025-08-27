@@ -30,7 +30,7 @@
         <HBox alignment="CENTER_RIGHT" spacing="10">
             <Button fx:id="btnSelect" text="Sélectionner" onAction="#onSelect"/>
             <Button text="Saisir Article" onAction="#onOpenCreateArticlePopup"/>
-            <Button fx:id="btnCancel" text="Annuler" onAction="#onCancel"/>
+            <Button fx:id="btnCancel" text="Cancel" onAction="#onCancel"/>
         </HBox>
 
     </VBox>

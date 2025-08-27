@@ -17,6 +17,8 @@ public class Commande {
     private String observation;
 
     private List<LigneCommande> lignes = new ArrayList<>();
+    private List<Article> articles = new ArrayList<>();
+    private List<OL> ols = new ArrayList<>();
 
     public Commande(String id, String fournisseur, double montant, String statut,
                     String type, String designation, String uniteAchat,
@@ -43,6 +45,9 @@ public class Commande {
     public String getDirection() { return direction; }
     public String getDelaiPar() { return delaiPar; }
     public String getObservation() { return observation; }
+    public List<Article> getArticles() { return articles; }
+    public List<OL> getOls() { return ols; }
+
 
     public List<LigneCommande> getLignes() { return lignes; }
     
@@ -59,5 +64,24 @@ public class Commande {
     public void setDelaiPar(String delaiPar) { this.delaiPar = delaiPar; }
     public void setObservation(String observation) { this.observation = observation; }
 
+    
+    
+    // ✅ Utility methods to add/remove
+    public void addArticle(Article article) {
+        articles.add(article);
+    }
+
+    public void removeArticle(Article article) {
+        articles.remove(article);
+    }
+
+    public void addOL(OL ol) {
+        ols.add(ol);
+    }
+
+    public void removeOL(OL ol) {
+        ols.remove(ol);
+    }
+    
 }
 

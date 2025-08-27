@@ -1,40 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
 
-
-<AnchorPane xmlns:fx="http://javafx.com/fxml"
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
             fx:controller="controllers.CommandeDetailsController"
-            prefWidth="600" prefHeight="400">
+            prefWidth="1000" prefHeight="1000"
+            style="-fx-background-color: #f9fafb;">
 
-    <VBox alignment="CENTER" spacing="10" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
-          AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
-        <padding>
-            <Insets top="20" right="20" bottom="20" left="20"/>
-        </padding>
+    <!-- Make it fill the whole screen -->
+    <VBox spacing="15" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+ <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+        <Label text="Détails de la Commande"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"
+               maxWidth="Infinity"
+               alignment="CENTER"/>
 
-        <Label text="Détails de la Commande" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
         <Separator/>
 
-        <TextField fx:id="idField" promptText="ID"/>
-        <TextField fx:id="fournisseurField" promptText="Fournisseur"/>
-        <TextField fx:id="montantField" promptText="Montant"/>
-        <TextField fx:id="statutField" promptText="Statut"/>
-        <TextField fx:id="typeField" promptText="Type"/>
-        <TextField fx:id="designationField" promptText="Designation"/>
-        <TextField fx:id="uniteAchatField" promptText="Unité Achat"/>
-        <TextField fx:id="directionField" promptText="Direction"/>
-        <TextField fx:id="delaiParField" promptText="Délai Par"/>
-        <TextField fx:id="observationField" promptText="Observation"/>
+        <!-- Form in a GridPane for better alignment -->
+        <GridPane hgap="4" vgap="4">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="30"/>
+                <ColumnConstraints percentWidth="20"/>
+                <ColumnConstraints percentWidth="30"/>
+            </columnConstraints>
 
+            <!-- Row 1 -->
+            <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="idField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+            <Label text="Fournisseur:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="fournisseurField" GridPane.rowIndex="0" GridPane.columnIndex="3" prefWidth="150"/>
+
+            <!-- Row 2 -->
+            <Label text="Montant:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="montantField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+            <Label text="Statut:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="statutField" GridPane.rowIndex="1" GridPane.columnIndex="3" prefWidth="150"/>
+
+            <!-- Row 3 -->
+            <Label text="Type:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="typeField" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="150"/>
+            <Label text="Désignation:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="designationField" GridPane.rowIndex="2" GridPane.columnIndex="3" prefWidth="150"/>
+
+            <!-- Row 4 -->
+            <Label text="Unité Achat:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="uniteAchatField" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="150"/>
+            <Label text="Direction:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <TextField fx:id="directionField" GridPane.rowIndex="3" GridPane.columnIndex="3" prefWidth="150"/>
+
+            <!-- Row 5 -->
+            <Label text="Délai Par:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="delaiParField" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="150"/>
+            <Label text="Observation:" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+            <TextField fx:id="observationField" GridPane.rowIndex="4" GridPane.columnIndex="3" prefWidth="150"/>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Tables -->
+        <Label text="Articles" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <TableView fx:id="articlesTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="articleIdColumn" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="articleDesignationColumn" text="Désignation" prefWidth="200"/>
+                <TableColumn fx:id="articleUniteColumn" text="Unité" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <Label text="Ordres de Livraison (OL)" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <TableView fx:id="olsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="olIdColumn" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="olDescriptionColumn" text="Description" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+        <!-- Buttons -->
         <HBox spacing="20" alignment="CENTER">
             <Button text="Save" onAction="#handleSave" style="-fx-background-color:#27ae60; -fx-text-fill:white;"/>
             <Button text="Cancel" onAction="#handleCancel" style="-fx-background-color:#c0392b; -fx-text-fill:white;"/>
         </HBox>
-
-        <Separator/>
     </VBox>
 </AnchorPane>

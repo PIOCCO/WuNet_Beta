@@ -45,9 +45,13 @@ public class Main extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/Authentification.fxml"));
         Scene scene = new Scene(loader.load());
         scene.getStylesheets().add(getClass().getResource("/resources/style.css").toExternalForm());
+
         stage.setTitle("Système de Réception de Matériel");
         stage.setScene(scene);
+
+        // Maximize window
         stage.setMaximized(true);
+
         stage.show();
     }
 

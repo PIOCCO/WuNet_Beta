@@ -11,6 +11,8 @@ import javafx.stage.Stage;
 import javafx.scene.control.Alert.AlertType;
 import models.Article;
 import Database.ArticleDAO;
+import javafx.scene.Parent;
+import java.io.IOException;
 
 import java.sql.*;
 
@@ -119,8 +121,23 @@ public class ArticleSelectPopupController {
 
     @FXML
     private void onCancel() {
-        selectedArticle = null;
-        ((Stage) btnCancel.getScene().getWindow()).close();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/DashBoard.fxml"));
+            Parent dashboardRoot = loader.load();
+
+            // Get current stage
+            Stage stage = (Stage) btnCancel.getScene().getWindow();
+
+            // Set new scene
+            Scene scene = new Scene(dashboardRoot);
+            stage.setScene(scene);
+            stage.setTitle("Dashboard");
+            stage.sizeToScene(); // optional: adjust stage size to FXML
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Optionally show an alert dialog here
+        }
     }
 
     public Article getSelectedArticle() {

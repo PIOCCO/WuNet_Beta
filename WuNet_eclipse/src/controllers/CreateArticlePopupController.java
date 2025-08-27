@@ -1,15 +1,20 @@
 package controllers;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.scene.control.Alert.AlertType;
 import models.Article;
 
+import java.io.IOException;
 import java.sql.*;
 
 public class CreateArticlePopupController {
-
+	
+	@FXML private Button btnCancel;
     @FXML private TextField designationSuccincteField;
     @FXML private TextField nomenclatureField;
     @FXML private TextField uniteDistributionField;
@@ -65,7 +70,23 @@ public class CreateArticlePopupController {
 
     @FXML
     private void onCancel() {
-        createdArticle = null;
-        ((Stage) designationSuccincteField.getScene().getWindow()).close();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/DashBoard.fxml"));
+            Parent dashboardRoot = loader.load();
+
+            // Get current stage
+            Stage stage = (Stage) btnCancel.getScene().getWindow();
+
+            // Set new scene
+            Scene scene = new Scene(dashboardRoot);
+            stage.setScene(scene);
+            stage.setTitle("Dashboard");
+            stage.sizeToScene(); // optional: adjust stage size to FXML
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Optionally show an alert dialog here
+        }
     }
+
 }
