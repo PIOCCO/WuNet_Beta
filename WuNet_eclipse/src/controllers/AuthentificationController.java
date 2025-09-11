@@ -1,98 +1,92 @@
-    package controllers;
+package controllers;
 
-    import javafx.fxml.FXML;
-    import javafx.scene.control.*;
-    import models.Utilisateur;
-    import javafx.fxml.FXMLLoader;
-    import javafx.scene.Parent;
-    import javafx.scene.Scene;
-    import javafx.stage.Stage;
-    import javafx.scene.Node;
-    import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import models.Utilisateur;
+import utils.SessionManager;
+import java.util.ArrayList;
+import java.util.List;
 
-    import java.util.ArrayList;
-    import java.util.List;
+public class AuthentificationController {
 
-    public class AuthentificationController {
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private Label errorLabel;
 
-        @FXML
-        private TextField usernameField;
-        @FXML
-        private PasswordField passwordField;
-        @FXML
-        private Label errorLabel;
+    private List<Utilisateur> users = new ArrayList<>();
 
-        private List<Utilisateur> users = new ArrayList<>();
+    public void initialize() {
+        // Sample users
+        users.add(new Utilisateur("Ahmed", "0000", "Admin"));
+        users.add(new Utilisateur("01", "1111", "Agent"));
+        users.add(new Utilisateur("02", "1212", "Technicien"));
+    }
 
+    @FXML
+    private void handleLoginAction() {
+        String enteredUsername = usernameField.getText();
+        String enteredPassword = passwordField.getText();
 
-        private <T> void loadScene(ActionEvent event, String fxmlPath, String username, Class<T> controllerClass) throws Exception {
+        for (Utilisateur user : users) {
+            if (user.getUsername().equals(enteredUsername) &&
+                    user.getPassword().equals(enteredPassword)) {
+
+                // Add user to session
+                SessionManager.addUser(user);
+
+                // Open new dashboard window
+                openDashboard(user);
+
+                // Clear login fields
+                usernameField.clear();
+                passwordField.clear();
+                errorLabel.setVisible(false);
+
+                return;
+            }
+        }
+
+        errorLabel.setText("Invalid username or password");
+        errorLabel.setVisible(true);
+    }
+
+    private void openDashboard(Utilisateur user) {
+        try {
+            String fxmlPath = switch (user.getRole()) {
+                case "Admin" -> "/Views/AllDepartement.fxml";
+                case "Agent" -> "/Views/AgentPage.fxml";
+                case "Technicien" -> "/Views/TechnicienPanel.fxml";
+                default -> null;
+            };
+
+            if (fxmlPath == null) return;
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
-            T controller = loader.getController();
+            // Pass username to the controller
+            Object controller = loader.getController();
+            if (controller instanceof DepartementController dc) dc.setUsername(user.getUsername());
+            else if (controller instanceof AgentController ac) ac.setUsername(user.getUsername());
+            else if (controller instanceof TechnicienController tc) tc.setUsername(user.getUsername());
 
-            if (controller instanceof DepartementController) {
-                ((DepartementController) controller).setUsername(username);
-            } else if (controller instanceof AgentController) {
-                ((AgentController) controller).setUsername(username);
-            } else if (controller instanceof TechnicienController) {
-                ((TechnicienController) controller).setUsername(username);
-            }
-            // NO setUsername call for DepartementController or others!
-
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Stage stage = new Stage();
+            stage.setTitle(user.getUsername() + " - Dashboard");
             stage.setScene(new Scene(root));
+         // Optional: set preferred size instead of maximizing
+            stage.setWidth(800);
+            stage.setHeight(600);
+
+            // Ensure the user can close the window
+            stage.setResizable(true);  
             stage.show();
-        }
 
-
-
-        public void initialize() {
-            // Sample users
-            users.add(new Utilisateur("Ahmed", "0000", "Admin"));
-            users.add(new Utilisateur("01", "1111", "Agent"));
-            users.add(new Utilisateur("01", "1212", "Technicien"));
-        }
-
-        @FXML
-        private void handleLoginAction(ActionEvent event) {
-            String enteredUsername = usernameField.getText();
-            String enteredPassword = passwordField.getText();
-
-            for (Utilisateur user : users) {
-                if (user.getUsername().equals(enteredUsername) &&
-                        user.getPassword().equals(enteredPassword)) {
-
-                    String role = user.getRole();
-
-                    try {
-                        switch (role) {
-                            case "Admin":
-                                loadScene(event, "/Views/AllDepartement.fxml", user.getUsername(), DepartementController.class);
-                                break;
-                            case "Agent":
-                                loadScene(event, "/Views/AgentPage.fxml", user.getUsername(), AgentController.class);
-                                break;
-                            case "Technicien":
-                                loadScene(event, "/Views/TechnicienPanel.fxml", user.getUsername(), TechnicienController.class);
-                                break;
-                            default:
-                                errorLabel.setText("Unknown role");
-                                errorLabel.setVisible(true);
-                        }
-
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                        errorLabel.setText("Navigation error: " + e.getMessage());
-                        errorLabel.setVisible(true);
-                    }
-
-                    return;
-                }
-            }
-
-            // If login failed
-            errorLabel.setText("Invalid username or password");
-            errorLabel.setVisible(true);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
+}

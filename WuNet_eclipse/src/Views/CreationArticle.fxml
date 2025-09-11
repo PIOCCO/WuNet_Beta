@@ -24,9 +24,16 @@
         </TableView>
 
         <!-- Button to open popup -->
-        <Button text="Choisir un Article" onAction="#openSelectArticlePopup" prefWidth="250"
-                style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+        <HBox spacing="10" alignment="CENTER">
+    	<Label text="Quantité:" style="-fx-font-weight: bold;"/>
+    	<TextField fx:id="quantityField" prefWidth="100"/>
+		</HBox>
 
+        <Button text="Cree un article" onAction="#openSelectArticlePopup" prefWidth="250"
+                style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+		<Button text="Add to Commande" onAction="#onSelectArticle"
+				style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+		
         <!-- Action Buttons -->
         <HBox spacing="15" alignment="CENTER">
             <Button text="Retour" onAction="#handleRetourToOL" prefWidth="150"

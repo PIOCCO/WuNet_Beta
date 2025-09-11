@@ -13,9 +13,11 @@ import javafx.stage.Stage;
 import javafx.scene.Node;
 import models.BLF;
 import models.Article;
+import Database.ArticleDAO;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
 
 public class BLFController {
 
@@ -107,8 +109,8 @@ public class BLFController {
 
             Article selectedArticle = popupController.getSelectedArticle();
             if (selectedArticle != null) {
-                txtNOL.setText(selectedArticle.getNumeroArticle()); // or whatever column you want
-                System.out.println("Selected article: " + selectedArticle.getNumeroArticle());
+                txtNOL.setText(selectedArticle.getNomenclature()); // or whatever column you want
+                System.out.println("Selected article: " + selectedArticle.getNomenclature());
             }
 
         } catch (IOException ex) {

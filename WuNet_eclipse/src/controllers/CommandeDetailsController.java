@@ -1,21 +1,16 @@
 package controllers;
 
-import java.io.IOException;
-
 import Database.CommandeDAO;
+import Database.CommandeArticleDAO;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 import models.Article;
 import models.OL;
 import models.Commande;
+
+import java.util.List;
 
 public class CommandeDetailsController {
 
@@ -29,8 +24,7 @@ public class CommandeDetailsController {
     @FXML private TextField directionField;
     @FXML private TextField delaiParField;
     @FXML private TextField observationField;
-    @FXML private Button btnCancel;
-    
+
     @FXML private TableView<Article> articlesTable;
     @FXML private TableColumn<Article, String> articleIdColumn;
     @FXML private TableColumn<Article, String> articleDesignationColumn;
@@ -42,8 +36,31 @@ public class CommandeDetailsController {
 
     private Commande currentCommande;
 
-    	
-    // --- Fill fields and tables ---
+    // --- Initialize table columns ---
+    @FXML
+    private void initialize() {
+        articleIdColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(String.valueOf(data.getValue().getId())));
+        articleDesignationColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getDesignationSuccincte()));
+        articleUniteColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getUniteDistribution()));
+
+        olIdColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getNumeroOL()));
+        olDescriptionColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getClient()));
+
+        // Update fields when an article is selected
+        articlesTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) -> {
+            if (newSel != null) {
+                designationField.setText(newSel.getDesignationSuccincte());
+                uniteAchatField.setText(newSel.getUniteDistribution());
+            }
+        });
+    }
+
+    // --- Set the Commande and populate all fields ---
     public void setCommandeData(Commande commande) {
         this.currentCommande = commande;
 
@@ -59,74 +76,67 @@ public class CommandeDetailsController {
         delaiParField.setText(commande.getDelaiPar());
         observationField.setText(commande.getObservation());
 
-     // Article table columns
-        articleIdColumn.setCellValueFactory(data ->
-            new SimpleStringProperty(String.valueOf(data.getValue().getId())));
-        articleDesignationColumn.setCellValueFactory(data ->
-            new SimpleStringProperty(data.getValue().getDesignationSuccincte()));
-        articleUniteColumn.setCellValueFactory(data ->
-            new SimpleStringProperty(data.getValue().getUniteDistribution()));
+        // Load articles from DB
+        loadArticlesForCommande(commande.getId());
 
-        // OL table columns
-        olIdColumn.setCellValueFactory(data ->
-            new SimpleStringProperty(data.getValue().getNumeroOL()));
-        olDescriptionColumn.setCellValueFactory(data ->
-            new SimpleStringProperty(data.getValue().getClient()));
-
-        // Populate tables
-        if (commande.getArticles() != null) {
-            articlesTable.getItems().setAll(commande.getArticles());
-        }
+        // Load OLs (if already in the Commande object)
         if (commande.getOls() != null) {
             olsTable.getItems().setAll(commande.getOls());
         }
     }
 
-    // --- Save changes ---
+    // --- Load articles from database ---
+    private void loadArticlesForCommande(String commandeId) {
+        try {
+            List<Article> articles = CommandeArticleDAO.getArticlesForCommande(commandeId);
+            currentCommande.getArticles().clear();
+            currentCommande.getArticles().addAll(articles);
+            articlesTable.getItems().setAll(articles);
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to load articles: " + e.getMessage());
+        }
+    }
+
+    // --- Save changes to Commande ---
     @FXML
     public void handleSave() {
         if (currentCommande != null) {
-            currentCommande.setId(idField.getText());
-            currentCommande.setFournisseur(fournisseurField.getText());
-            currentCommande.setMontant(Double.parseDouble(montantField.getText()));
-            currentCommande.setStatut(statutField.getText());
-            currentCommande.setType(typeField.getText());
-            currentCommande.setDesignation(designationField.getText());
-            currentCommande.setUniteAchat(uniteAchatField.getText());
-            currentCommande.setDirection(directionField.getText());
-            currentCommande.setDelaiPar(delaiParField.getText());
-            currentCommande.setObservation(observationField.getText());
-
             try {
-                CommandeDAO.save(currentCommande); // save updates to DB
+                currentCommande.setId(idField.getText());
+                currentCommande.setFournisseur(fournisseurField.getText());
+                currentCommande.setMontant(Double.parseDouble(montantField.getText()));
+                currentCommande.setStatut(statutField.getText());
+                currentCommande.setType(typeField.getText());
+                currentCommande.setDesignation(designationField.getText());
+                currentCommande.setUniteAchat(uniteAchatField.getText());
+                currentCommande.setDirection(directionField.getText());
+                currentCommande.setDelaiPar(delaiParField.getText());
+                currentCommande.setObservation(observationField.getText());
+
+                CommandeDAO.save(currentCommande); // Save updates to DB
                 Stage stage = (Stage) idField.getScene().getWindow();
                 stage.close();
             } catch (Exception e) {
                 e.printStackTrace();
-                // TODO: show alert dialog
+                showAlert("Error", "Failed to save commande: " + e.getMessage());
             }
         }
     }
 
-    // --- Cancel ---
- @FXML
-    
-    private void onCancel() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/DashBoard.fxml"));
-            Parent dashboardRoot = loader.load();
+    // --- Cancel button ---
+    @FXML
+    public void handleCancel() {
+        Stage stage = (Stage) idField.getScene().getWindow();
+        stage.close();
+    }
 
-            // Get current stage
-            Stage stage = (Stage) btnCancel.getScene().getWindow();
-
-            // Set new scene
-            Scene scene = new Scene(dashboardRoot);
-            stage.setScene(scene);
-            stage.setTitle("Dashboard");
-            stage.sizeToScene(); // optional: adjust stage size to FXML
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            // Optionally show an alert dialog here
-        }
+    // --- Utility: show alert ---
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }

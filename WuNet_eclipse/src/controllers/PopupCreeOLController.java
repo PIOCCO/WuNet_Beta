@@ -11,6 +11,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.event.ActionEvent;
+import javafx.scene.Node;
+
 
 public class PopupCreeOLController {
 
@@ -28,7 +31,7 @@ public class PopupCreeOLController {
     public void setMainController(CreationOLController controller) {
         this.mainController = controller;
     }
-
+    
     @FXML
     private void onCancel() {
         try {
@@ -46,6 +49,7 @@ public class PopupCreeOLController {
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
+        }
             // Optionally show an alert dialog here
         }
     @FXML
@@ -71,4 +75,11 @@ public class PopupCreeOLController {
         Stage stage = (Stage) olNumberField.getScene().getWindow();
         stage.close();
     }
+    
+    @FXML
+    private void handleCancel(ActionEvent event) {
+        // Example: close the popup window
+        ((Stage) ((Node) event.getSource()).getScene().getWindow()).close();
+    }
+
 }

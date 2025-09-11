@@ -1,7 +1,9 @@
 package controllers;
 
 import Database.ArticleDAO;
+import Database.CommandeArticleDAO; // You should have a DAO for commandes_articles
 import models.Article;
+import models.CommandeArticle;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.event.ActionEvent;
@@ -21,6 +23,7 @@ public class CreationArticleController {
     @FXML private TextField designationSuccincteField;
     @FXML private TextField nomenclatureField;
     @FXML private TextField uniteDistributionField;
+    @FXML private TextField quantityField;
 
     @FXML private TableView<Article> articleTable;
     @FXML private TableColumn<Article, Integer> colId;
@@ -29,6 +32,13 @@ public class CreationArticleController {
     @FXML private TableColumn<Article, String> colUniteDistribution;
 
     private ObservableList<Article> articles = FXCollections.observableArrayList();
+
+    // For linking to a specific commande
+    private int commandeId;
+
+    public void setCommandeId(int commandeId) {
+        this.commandeId = commandeId;
+    }
 
     @FXML
     public void initialize() {
@@ -85,6 +95,36 @@ public class CreationArticleController {
         } catch (IOException e) {
             e.printStackTrace();
             showError("Erreur lors de l'ouverture du popup : " + e.getMessage());
+        }
+    }
+
+    @FXML
+    public void onSelectArticle(ActionEvent event) {
+        Article selected = articleTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showError("Veuillez sélectionner un article.");
+            return;
+        }
+
+        int quantity = 1;
+        try {
+            quantity = Integer.parseInt(quantityField.getText());
+        } catch (NumberFormatException e) {
+            // default stays 1
+        }
+
+        try {
+            CommandeArticle ca = new CommandeArticle(0, commandeId, selected.getId(), quantity);
+            boolean saved = CommandeArticleDAO.addArticleToCommande(ca);
+            if (saved) {
+                new Alert(Alert.AlertType.INFORMATION, 
+                    "Article ajouté à la commande avec succès !").showAndWait();
+            } else {
+                showError("Impossible d'ajouter l'article à la commande.");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Erreur lors de l'ajout de l'article à la commande : " + e.getMessage());
         }
     }
 

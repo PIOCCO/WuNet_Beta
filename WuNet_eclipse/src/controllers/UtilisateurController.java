@@ -27,7 +27,7 @@ public class UtilisateurController {
     @FXML
     public void goToUtilisateurs() {
         System.out.println("Going to Utilisateurs...");
-        loadView("/Views/UtilisateurView.fxml");
+        loadView("/Views/ConnectedUsers.fxml");
     }
 
     @FXML

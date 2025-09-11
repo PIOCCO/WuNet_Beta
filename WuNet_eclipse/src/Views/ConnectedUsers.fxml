@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.ConnectedUsersController"
+            prefWidth="800" prefHeight="600">
+
+    <!-- ===== Top Menu Bar ===== -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <menus>
+                    <Menu text="File">
+                        <items>
+                            <MenuItem text="New Window"/>
+                            <MenuItem text="Close"/>
+                            <MenuItem text="Exit"/>
+                        </items>
+                    </Menu>
+                    <Menu text="View">
+                        <items>
+                            <MenuItem text="Refresh"/>
+                            <MenuItem text="Show Only Admins"/>
+                            <MenuItem text="Show Only Agents"/>
+                            <MenuItem text="Show Only Techniciens"/>
+                        </items>
+                    </Menu>
+                    <Menu text="Help">
+                        <items>
+                            <MenuItem text="Documentation"/>
+                            <MenuItem text="About"/>
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+
+            <!-- Toolbar -->
+            <ToolBar>
+                <Button text="➕ Add User" fx:id="btnAddUser" onAction="#handleAddUser"/>
+                <Button text="➖ Remove User" fx:id="btnRemoveUser" onAction="#handleRemoveUser"/>
+                <Button text="🔄 Refresh" fx:id="btnRefresh" onAction="#handleRefresh"/>
+                <Button text="Chat" onAction="#goToChat" styleClass="nav-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🚪 Logout" fx:id="btnLogout" onAction="#handleLogout"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- ===== Left Panel: Roles ===== -->
+    <left>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Filter by Role" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <CheckBox text="Admin" fx:id="chkAdmin"/>
+            <CheckBox text="Agent" fx:id="chkAgent"/>
+            <CheckBox text="Technicien" fx:id="chkTechnicien"/>
+            <Separator/>
+            <Label text="Search Users:"/>
+            <TextField fx:id="searchField" promptText="Type username..."/>
+        </VBox>
+    </left>
+
+    <!-- ===== Center Panel: User List ===== -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Connected Users"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <ListView fx:id="usersListView" prefWidth="500" prefHeight="400"/>
+        </VBox>
+    </center>
+
+    <!-- ===== Right Panel: User Details ===== -->
+    <right>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="User Details" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label text="Chat Messages" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+			<ListView fx:id="chatListView" prefHeight="200" prefWidth="300"/>
+            <Label text="Username:"/>
+            <TextField fx:id="detailUsername" editable="false"/>
+            <Label text="Role:"/>
+            <ComboBox fx:id="detailRole" editable="false"/>
+            <Label text="Status:"/>
+            <TextField fx:id="detailStatus" editable="false"/>
+            <Separator/>
+            <Button text="📩 Send Message" fx:id="btnSendMessage" onAction="#handleSendMessage"/>
+        </VBox>
+    </right>
+
+    <!-- ===== Bottom Status Bar ===== -->
+    <bottom>
+        <HBox spacing="15" style="-fx-background-color: #f0f0f0;">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Status:"/>
+            <Label fx:id="statusLabel" text="Ready"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="connectedCountLabel" text="Total Connected: 0"
+                   style="-fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
